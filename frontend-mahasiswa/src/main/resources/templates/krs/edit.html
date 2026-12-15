@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Edit KRS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>SRSS SYSTEM</h2>
+
+        <a th:href="@{/mahasiswa}">
+            Data Mahasiswa
+        </a>
+
+        <a th:href="@{/krs}" class="active">
+            Data KRS
+        </a>
+
+        <a th:href="@{/krs/add}">
+            Tambah KRS
+        </a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Edit KRS</h1>
+                <p>Ubah informasi transaksi perkuliahan</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <h2>Form Edit KRS</h2>
+
+            <form th:action="@{/krs/update}"
+                  th:object="${krs}"
+                  method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label>Mahasiswa</label>
+
+                    <select th:field="*{mahasiswa.nim}" required>
+                        <option value="">Pilih Mahasiswa</option>
+
+                        <option th:each="m : ${mahasiswaList}"
+                                th:value="${m.nim}"
+                                th:text="${m.nim + ' - ' + m.nama}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Mata Kuliah</label>
+
+                    <select th:field="*{mataKuliah.kodeMataKuliah}" required>
+                        <option value="">Pilih Mata Kuliah</option>
+
+                        <option th:each="mk : ${mataKuliahList}"
+                                th:value="${mk.kodeMataKuliah}"
+                                th:text="${mk.kodeMataKuliah + ' - ' + mk.namaMataKuliah}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Semester</label>
+
+                    <select th:field="*{semester}" required>
+                        <option value="">Pilih Semester</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tahun Akademik</label>
+
+                    <input type="text"
+                           th:field="*{tahunAkademik}"
+                           pattern="[0-9]{4}/[0-9]{4}"
+                           placeholder="Contoh: 2026/2027"
+                           required>
+                </div>
+
+                <button type="submit" class="btn">
+                    Simpan Perubahan
+                </button>
+
+                <a th:href="@{/krs}"
+                   class="btn btn-secondary">
+                    Kembali
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

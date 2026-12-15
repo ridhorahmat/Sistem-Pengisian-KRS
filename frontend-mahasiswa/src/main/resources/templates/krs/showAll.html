@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Data KRS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .modal-box {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-box h2 {
+            margin-top: 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-danger:hover {
+            background: #bb2d3b;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-cancel:hover {
+            background: #565e64;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>SRSS SYSTEM</h2>
+
+        <a th:href="@{/mahasiswa}">
+            Data Mahasiswa
+        </a>
+
+        <a th:href="@{/krs}" class="active">
+            Data KRS
+        </a>
+
+        <a th:href="@{/krs/add}">
+            Tambah KRS
+        </a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Data KRS</h1>
+                <p>Daftar transaksi perkuliahan mahasiswa</p>
+            </div>
+        </div>
+
+        <div th:if="${pesan}" class="card">
+            <p th:text="${pesan}"></p>
+        </div>
+
+        <div class="card">
+
+            <h2>Daftar Kartu Rencana Studi</h2>
+
+            <a th:href="@{/krs/add}" class="btn">
+                Tambah KRS
+            </a>
+
+            <div style="overflow-x: auto; margin-top: 25px;">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>NIM</th>
+                            <th>Nama Mahasiswa</th>
+                            <th>Kode Mata Kuliah</th>
+                            <th>Nama Mata Kuliah</th>
+                            <th>Semester</th>
+                            <th>Tahun Akademik</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="krs : ${krsList}">
+
+                            <td th:text="${krs.id}"></td>
+
+                            <td th:text="${krs.mahasiswa.nim}"></td>
+
+                            <td th:text="${krs.mahasiswa.nama}"></td>
+
+                            <td th:text="${krs.mataKuliah.kodeMataKuliah}"></td>
+
+                            <td th:text="${krs.mataKuliah.namaMataKuliah}"></td>
+
+                            <td th:text="${krs.semester}"></td>
+
+                            <td th:text="${krs.tahunAkademik}"></td>
+
+                            <td>
+                                <a th:href="@{/krs/edit/{id}(id=${krs.id})}"
+                                   class="btn btn-secondary">
+                                    Edit
+                                </a>
+
+                                <button type="button"
+                                        class="btn btn-danger"
+                                        th:attr="data-id=${krs.id},
+                                                 data-nim=${krs.mahasiswa.nim},
+                                                 data-matkul=${krs.mataKuliah.namaMataKuliah}"
+                                        onclick="bukaModal(this)">
+                                    Hapus
+                                </button>
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(krsList)}">
+                            <td colspan="8" style="text-align: center;">
+                                Belum ada data KRS.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- Modal Konfirmasi Hapus -->
+<div class="modal-overlay" id="modalHapus">
+
+    <div class="modal-box">
+
+        <h2>Hapus Data KRS</h2>
+
+        <p>Apakah kamu yakin ingin menghapus transaksi KRS ini?</p>
+
+        <label>ID KRS</label>
+        <input type="text" id="modalId" readonly>
+
+        <label>NIM Mahasiswa</label>
+        <input type="text" id="modalNim" readonly>
+
+        <label>Mata Kuliah</label>
+        <input type="text" id="modalMatkul" readonly>
+
+        <form th:action="@{/krs/delete}" method="post">
+
+            <input type="hidden" name="id" id="hapusId">
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="btn btn-cancel"
+                        onclick="tutupModal()">
+                    Batal
+                </button>
+
+                <button type="submit" class="btn btn-danger">
+                    Ya, Hapus
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    function bukaModal(button) {
+
+        const id = button.getAttribute("data-id");
+        const nim = button.getAttribute("data-nim");
+        const matkul = button.getAttribute("data-matkul");
+
+        document.getElementById("modalId").value = id;
+        document.getElementById("modalNim").value = nim;
+        document.getElementById("modalMatkul").value = matkul;
+        document.getElementById("hapusId").value = id;
+
+        document.getElementById("modalHapus").style.display = "flex";
+    }
+
+    function tutupModal() {
+        document.getElementById("modalHapus").style.display = "none";
+    }
+
+    document.getElementById("modalHapus").addEventListener("click", function(event) {
+        if (event.target === this) {
+            tutupModal();
+        }
+    });
+</script>
+
+</body>
+</html>

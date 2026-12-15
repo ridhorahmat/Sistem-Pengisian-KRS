@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Data Mahasiswa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>SRSS SYSTEM</h2>
+
+        <a th:href="@{/mahasiswa}" class="active">
+            Data Mahasiswa
+        </a>
+
+        <a th:href="@{/mahasiswa/add}">
+            Tambah Mahasiswa
+        </a>
+
+        <a th:href="@{/krs}">
+            Data KRS
+        </a>
+
+        <a th:href="@{/krs/add}">
+            Tambah KRS
+        </a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Data Mahasiswa</h1>
+                <p>Daftar seluruh data mahasiswa</p>
+            </div>
+        </div>
+
+        <div th:if="${pesan}" class="card">
+            <p th:text="${pesan}"></p>
+        </div>
+
+        <div class="card">
+
+            <h2>Daftar Mahasiswa</h2>
+
+            <a th:href="@{/mahasiswa/add}" class="btn">
+                Tambah Mahasiswa
+            </a>
+
+            <div style="overflow-x: auto; margin-top: 25px;">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>Jenis Kelamin</th>
+                            <th>Jurusan</th>
+                            <th>Alamat</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="m : ${mahasiswaList}">
+                            <td th:text="${m.nim}"></td>
+                            <td th:text="${m.nama}"></td>
+                            <td th:text="${m.jenisKelamin}"></td>
+                            <td th:text="${m.jurusan}"></td>
+                            <td th:text="${m.alamat}"></td>
+
+                            <td>
+                                <a th:href="@{/mahasiswa/edit/{nim}(nim=${m.nim})}"
+                                   class="btn btn-secondary">
+                                    Edit
+                                </a>
+
+                                <form th:action="@{/mahasiswa/delete}"
+                                      method="post"
+                                      style="display: inline;">
+
+                                    <input type="hidden"
+                                           name="nim"
+                                           th:value="${m.nim}">
+
+                                    <button type="submit"
+                                            class="btn btn-danger"
+                                            onclick="return confirm('Yakin ingin menghapus mahasiswa ini?')">
+                                        Hapus
+                                    </button>
+
+                                </form>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(mahasiswaList)}">
+                            <td colspan="6" style="text-align: center;">
+                                Belum ada data mahasiswa.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

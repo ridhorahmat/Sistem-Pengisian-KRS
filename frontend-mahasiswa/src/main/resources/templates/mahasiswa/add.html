@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Mahasiswa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>SRSS SYSTEM</h2>
+
+        <a th:href="@{/mahasiswa}">
+            Data Mahasiswa
+        </a>
+
+        <a th:href="@{/mahasiswa/add}" class="active">
+            Tambah Mahasiswa
+        </a>
+
+        <a th:href="@{/krs}">
+            Data KRS
+        </a>
+
+        <a th:href="@{/krs/add}">
+            Tambah KRS
+        </a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Tambah Mahasiswa</h1>
+                <p>Masukkan informasi mahasiswa baru</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <h2>Form Input Mahasiswa</h2>
+
+            <form th:action="@{/mahasiswa/add}"
+                  th:object="${mahasiswa}"
+                  method="post">
+
+                <div class="form-group">
+                    <label>NIM</label>
+                    <input type="text"
+                           th:field="*{nim}"
+                           pattern="[0-9]+"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nama</label>
+                    <input type="text"
+                           th:field="*{nama}"
+                           pattern="[A-Za-z ]+"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Jenis Kelamin</label>
+
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio"
+                                   th:field="*{jenisKelamin}"
+                                   value="Laki-laki"
+                                   required>
+                            Laki-laki
+                        </label>
+
+                        <label>
+                            <input type="radio"
+                                   th:field="*{jenisKelamin}"
+                                   value="Perempuan">
+                            Perempuan
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Jurusan</label>
+
+                    <select th:field="*{jurusan}" required>
+                        <option value="">Pilih Jurusan</option>
+                        <option value="Teknik Informatika">
+                            Teknik Informatika
+                        </option>
+                        <option value="Sistem Informasi">
+                            Sistem Informasi
+                        </option>
+                        <option value="Manajemen Informatika">
+                            Manajemen Informatika
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Alamat</label>
+
+                    <textarea th:field="*{alamat}"
+                              rows="4"
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn">
+                    Simpan Mahasiswa
+                </button>
+
+                <a th:href="@{/mahasiswa}"
+                   class="btn btn-secondary">
+                    Kembali
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
