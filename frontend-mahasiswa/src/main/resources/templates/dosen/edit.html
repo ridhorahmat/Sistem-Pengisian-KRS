@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Dosen</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('dosen')}"></aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Edit Dosen</h1>
+                <p>Ubah informasi data dosen</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <h2>Form Edit Dosen</h2>
+
+            <form th:action="@{/dosen/update}"
+                  th:object="${dosen}"
+                  method="post">
+
+                <div class="form-group">
+                    <label>NIDN</label>
+                    <input type="text"
+                           th:field="*{nidn}"
+                           readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Nama</label>
+                    <input type="text"
+                           th:field="*{nama}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email"
+                           th:field="*{email}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>No. Telepon</label>
+                    <input type="text"
+                           th:field="*{noTelepon}"
+                           pattern="[0-9]+"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Bidang Keahlian</label>
+                    <input type="text"
+                           th:field="*{bidangKeahlian}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Alamat</label>
+
+                    <textarea th:field="*{alamat}"
+                              rows="4"
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn">
+                    Simpan Perubahan
+                </button>
+
+                <a th:href="@{/dosen/}"
+                   class="btn btn-secondary">
+                    Kembali
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

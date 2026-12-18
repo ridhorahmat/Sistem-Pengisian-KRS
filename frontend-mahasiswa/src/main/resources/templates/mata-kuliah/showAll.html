@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Data Mata Kuliah</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('mata-kuliah')}"></aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Data Mata Kuliah</h1>
+                <p>Daftar seluruh data mata kuliah</p>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/layout :: notifikasi}"></div>
+
+        <div class="card">
+
+            <h2>Daftar Mata Kuliah</h2>
+
+            <a th:href="@{/mata-kuliah/add}" class="btn">
+                Tambah Mata Kuliah
+            </a>
+
+            <div class="table-wrapper table-compact">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Nama Mata Kuliah</th>
+                            <th>SKS</th>
+                            <th>Semester</th>
+                            <th>Program Studi</th>
+                            <th>Dosen Pengampu</th>
+                            <th class="action-column">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="mk : ${mataKuliahList}">
+                            <td th:text="${mk.kodeMataKuliah}"></td>
+                            <td th:text="${mk.namaMataKuliah}"></td>
+                            <td th:text="${mk.sks}"></td>
+                            <td th:text="${mk.semester}"></td>
+                            <td th:text="${mk.programStudi}"></td>
+                            <td th:text="${mk.dosen?.nama}"></td>
+
+                            <td class="action-column">
+                                <a th:href="@{/mata-kuliah/detail(id=${mk.kodeMataKuliah})}"
+                                   class="btn btn-detail">
+                                    Detail
+                                </a>
+
+                                <a th:href="@{/mata-kuliah/update(id=${mk.kodeMataKuliah})}"
+                                   class="btn btn-edit">
+                                    Edit
+                                </a>
+
+                                <button type="button"
+                                        class="btn btn-delete"
+                                        th:attr="data-id=${mk.kodeMataKuliah},
+                                                 data-info=${mk.kodeMataKuliah + ' - ' + mk.namaMataKuliah}"
+                                        onclick="bukaModal(this)">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(mataKuliahList)}">
+                            <td colspan="7" class="empty-data">
+                                Belum ada data mata kuliah.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<div th:replace="~{fragments/layout :: modalHapus('/mata-kuliah/delete', 'kodeMataKuliah')}"></div>
+
+</body>
+</html>

@@ -11,21 +11,7 @@
 
 <div class="container">
 
-    <aside class="sidebar">
-        <h2>SRSS SYSTEM</h2>
-
-        <a th:href="@{/mahasiswa}">
-            Data Mahasiswa
-        </a>
-
-        <a th:href="@{/krs}">
-            Data KRS
-        </a>
-
-        <a th:href="@{/krs/add}" class="active">
-            Tambah KRS
-        </a>
-    </aside>
+    <aside th:replace="~{fragments/layout :: sidebar('krs')}"></aside>
 
     <main class="main-content">
 
@@ -47,27 +33,37 @@
                 <div class="form-group">
                     <label>Mahasiswa</label>
 
-                    <select th:field="*{mahasiswa.nim}" required>
-                        <option value="">Pilih Mahasiswa</option>
+                    <input type="text"
+                           th:field="*{mahasiswa.nim}"
+                           list="daftarMahasiswa"
+                           placeholder="Ketik NIM atau nama mahasiswa"
+                           autocomplete="off"
+                           required>
 
+                    <datalist id="daftarMahasiswa">
                         <option th:each="m : ${mahasiswaList}"
                                 th:value="${m.nim}"
-                                th:text="${m.nim + ' - ' + m.nama}">
+                                th:label="${m.nama}">
                         </option>
-                    </select>
+                    </datalist>
                 </div>
 
                 <div class="form-group">
                     <label>Mata Kuliah</label>
 
-                    <select th:field="*{mataKuliah.kodeMataKuliah}" required>
-                        <option value="">Pilih Mata Kuliah</option>
+                    <input type="text"
+                           th:field="*{mataKuliah.kodeMataKuliah}"
+                           list="daftarMataKuliah"
+                           placeholder="Ketik kode atau nama mata kuliah"
+                           autocomplete="off"
+                           required>
 
+                    <datalist id="daftarMataKuliah">
                         <option th:each="mk : ${mataKuliahList}"
                                 th:value="${mk.kodeMataKuliah}"
-                                th:text="${mk.kodeMataKuliah + ' - ' + mk.namaMataKuliah}">
+                                th:label="${mk.namaMataKuliah}">
                         </option>
-                    </select>
+                    </datalist>
                 </div>
 
                 <div class="form-group">
@@ -100,7 +96,7 @@
                     Simpan KRS
                 </button>
 
-                <a th:href="@{/krs}"
+                <a th:href="@{/krs/}"
                    class="btn btn-secondary">
                     Kembali
                 </a>

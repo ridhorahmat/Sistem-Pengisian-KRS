@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Nilai</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('nilai')}"></aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Tambah Nilai</h1>
+                <p>Masukkan nilai mahasiswa yang sudah mengambil KRS</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <h2>Form Input Nilai</h2>
+
+            <form th:action="@{/nilai/add}"
+                  th:object="${nilai}"
+                  method="post">
+
+                <div class="form-group">
+                    <label>Mahasiswa</label>
+
+                    <input type="text"
+                           th:field="*{mahasiswa.nim}"
+                           list="daftarMahasiswa"
+                           placeholder="Ketik NIM atau nama mahasiswa"
+                           autocomplete="off"
+                           required>
+
+                    <datalist id="daftarMahasiswa">
+                        <option th:each="m : ${mahasiswaList}"
+                                th:value="${m.nim}"
+                                th:label="${m.nama}">
+                        </option>
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label>Mata Kuliah</label>
+
+                    <input type="text"
+                           th:field="*{mataKuliah.kodeMataKuliah}"
+                           list="daftarMataKuliah"
+                           placeholder="Ketik kode atau nama mata kuliah"
+                           autocomplete="off"
+                           required>
+
+                    <datalist id="daftarMataKuliah">
+                        <option th:each="mk : ${mataKuliahList}"
+                                th:value="${mk.kodeMataKuliah}"
+                                th:label="${mk.namaMataKuliah}">
+                        </option>
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label>Dosen Penilai</label>
+
+                    <input type="text"
+                           th:field="*{dosen.nidn}"
+                           list="daftarDosen"
+                           placeholder="Ketik NIDN atau nama dosen"
+                           autocomplete="off"
+                           required>
+
+                    <datalist id="daftarDosen">
+                        <option th:each="d : ${dosenList}"
+                                th:value="${d.nidn}"
+                                th:label="${d.nama}">
+                        </option>
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label>Tahun Akademik</label>
+
+                    <input type="text"
+                           th:field="*{tahunAkademik}"
+                           placeholder="Contoh: 2026/2027"
+                           pattern="[0-9]{4}/[0-9]{4}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nilai Tugas (30%)</label>
+                    <input type="number"
+                           th:field="*{nilaiTugas}"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nilai UTS (30%)</label>
+                    <input type="number"
+                           th:field="*{nilaiUts}"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Nilai UAS (40%)</label>
+                    <input type="number"
+                           th:field="*{nilaiUas}"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           required>
+                </div>
+
+                <button type="submit" class="btn">
+                    Simpan Nilai
+                </button>
+
+                <a th:href="@{/nilai/}"
+                   class="btn btn-secondary">
+                    Kembali
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Mahasiswa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('mahasiswa')}"></aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Detail Mahasiswa</h1>
+                <p>Informasi lengkap data mahasiswa</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <h2>Mahasiswa Detail</h2>
+
+            <dl class="detail-list">
+                <dt>NIM</dt>
+                <dd th:text="${mahasiswa.nim}"></dd>
+
+                <dt>Nama</dt>
+                <dd th:text="${mahasiswa.nama}"></dd>
+
+                <dt>Jenis Kelamin</dt>
+                <dd th:text="${mahasiswa.jenisKelamin}"></dd>
+
+                <dt>Jurusan</dt>
+                <dd th:text="${mahasiswa.jurusan}"></dd>
+
+                <dt>Alamat</dt>
+                <dd th:text="${mahasiswa.alamat}"></dd>
+            </dl>
+
+            <a th:href="@{/mahasiswa/}"
+               class="btn btn-secondary">
+                Kembali
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

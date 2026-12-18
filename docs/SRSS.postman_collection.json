@@ -1,0 +1,1718 @@
+{
+  "info": {
+    "name": "Sistem Pengisian KRS - UAS",
+    "description": "Jalankan berurutan dari atas ke bawah, atau pakai Run collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Mahasiswa",
+      "item": [
+        {
+          "name": "Tambah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nim\": \"2499900001\",\n  \"nama\": \"Mahasiswa Uji\",\n  \"jurusan\": \"Teknik Informatika\",\n  \"jenisKelamin\": \"Laki-laki\",\n  \"alamat\": \"Jakarta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tambah lagi (ditolak, sudah terdaftar)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"NIM sudah terdaftar\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nim\": \"2499900001\",\n  \"nama\": \"Mahasiswa Uji\",\n  \"jurusan\": \"Teknik Informatika\",\n  \"jenisKelamin\": \"Laki-laki\",\n  \"alamat\": \"Jakarta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tampil semua",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/getAll",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "getAll"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tampil satu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/getById/2499900001",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "getById",
+                "2499900001"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/update/2499900001",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "update",
+                "2499900001"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nim\": \"2499900001\",\n  \"nama\": \"Mahasiswa Uji\",\n  \"jurusan\": \"Teknik Informatika\",\n  \"jenisKelamin\": \"Laki-laki\",\n  \"alamat\": \"Tangerang\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek hasil ubah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Data berubah', () => pm.expect(json.mahasiswaList[0].alamat).to.eql(\"Tangerang\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/getById/2499900001",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "getById",
+                "2499900001"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tampil data yang tidak ada (ditolak)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"tidak ditemukan\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/getById/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "getById",
+                "999"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Dosen",
+      "item": [
+        {
+          "name": "Tambah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dosen/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dosen",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nidn\": \"0399999901\",\n  \"nama\": \"Dosen Uji, M.Kom.\",\n  \"email\": \"uji@example.com\",\n  \"noTelepon\": \"081299999999\",\n  \"alamat\": \"Jakarta\",\n  \"bidangKeahlian\": \"Pengujian\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tambah lagi (ditolak, sudah terdaftar)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"NIDN sudah terdaftar\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dosen/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dosen",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nidn\": \"0399999901\",\n  \"nama\": \"Dosen Uji, M.Kom.\",\n  \"email\": \"uji@example.com\",\n  \"noTelepon\": \"081299999999\",\n  \"alamat\": \"Jakarta\",\n  \"bidangKeahlian\": \"Pengujian\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tampil semua",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dosen/getAll",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dosen",
+                "getAll"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tampil satu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dosen/getById/0399999901",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dosen",
+                "getById",
+                "0399999901"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dosen/update/0399999901",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dosen",
+                "update",
+                "0399999901"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nidn\": \"0399999901\",\n  \"nama\": \"Dosen Uji, M.Kom.\",\n  \"email\": \"uji@example.com\",\n  \"noTelepon\": \"081299999999\",\n  \"alamat\": \"Tangerang\",\n  \"bidangKeahlian\": \"Pengujian\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek hasil ubah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Data berubah', () => pm.expect(json.dosenList[0].alamat).to.eql(\"Tangerang\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dosen/getById/0399999901",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dosen",
+                "getById",
+                "0399999901"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tampil data yang tidak ada (ditolak)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"tidak ditemukan\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dosen/getById/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dosen",
+                "getById",
+                "999"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Mata Kuliah",
+      "item": [
+        {
+          "name": "Tambah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mata-kuliah/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mata-kuliah",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kodeMataKuliah\": \"UJI01\",\n  \"namaMataKuliah\": \"Mata Kuliah Uji\",\n  \"sks\": 3,\n  \"semester\": 5,\n  \"programStudi\": \"Teknik Informatika\",\n  \"deskripsi\": \"Untuk pengujian\",\n  \"dosen\": {\n    \"nidn\": \"0399999901\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tambah lagi (ditolak, sudah terdaftar)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"sudah terdaftar\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mata-kuliah/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mata-kuliah",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kodeMataKuliah\": \"UJI01\",\n  \"namaMataKuliah\": \"Mata Kuliah Uji\",\n  \"sks\": 3,\n  \"semester\": 5,\n  \"programStudi\": \"Teknik Informatika\",\n  \"deskripsi\": \"Untuk pengujian\",\n  \"dosen\": {\n    \"nidn\": \"0399999901\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tampil semua",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mata-kuliah/getAll",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mata-kuliah",
+                "getAll"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tampil satu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mata-kuliah/getById/UJI01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mata-kuliah",
+                "getById",
+                "UJI01"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/mata-kuliah/update/UJI01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mata-kuliah",
+                "update",
+                "UJI01"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kodeMataKuliah\": \"UJI01\",\n  \"namaMataKuliah\": \"Mata Kuliah Uji\",\n  \"sks\": 2,\n  \"semester\": 5,\n  \"programStudi\": \"Teknik Informatika\",\n  \"deskripsi\": \"Untuk pengujian\",\n  \"dosen\": {\n    \"nidn\": \"0399999901\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek hasil ubah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Data berubah', () => pm.expect(json.mataKuliahList[0].sks).to.eql(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mata-kuliah/getById/UJI01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mata-kuliah",
+                "getById",
+                "UJI01"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tampil data yang tidak ada (ditolak)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"tidak ditemukan\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mata-kuliah/getById/999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mata-kuliah",
+                "getById",
+                "999"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. KRS",
+      "item": [
+        {
+          "name": "Tambah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/krs/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "krs",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mahasiswa\": {\n    \"nim\": \"2499900001\"\n  },\n  \"mataKuliah\": {\n    \"kodeMataKuliah\": \"UJI01\"\n  },\n  \"semester\": 5,\n  \"tahunAkademik\": \"2026/2027\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tambah lagi (ditolak, dobel)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"sudah mengambil\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/krs/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "krs",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mahasiswa\": {\n    \"nim\": \"2499900001\"\n  },\n  \"mataKuliah\": {\n    \"kodeMataKuliah\": \"UJI01\"\n  },\n  \"semester\": 5,\n  \"tahunAkademik\": \"2026/2027\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tambah dengan NIM yang tidak ada (ditolak)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Mahasiswa tidak ditemukan\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/krs/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "krs",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mahasiswa\": {\n    \"nim\": \"000\"\n  },\n  \"mataKuliah\": {\n    \"kodeMataKuliah\": \"UJI01\"\n  },\n  \"semester\": 5,\n  \"tahunAkademik\": \"2026/2027\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tampil semua",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "const baris = json.krs.find(x => x.mahasiswa.nim === '2499900001');",
+                  "pm.collectionVariables.set('krsId', baris.id);",
+                  "pm.test('Nomor transaksi otomatis', () => pm.expect(baris.noTransaksi).to.match(/^\\d{9,11}$/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/krs/getAll",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "krs",
+                "getAll"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tampil satu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/krs/getById?id={{krsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "krs",
+                "getById"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "{{krsId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/krs/update/{{krsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "krs",
+                "update",
+                "{{krsId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mahasiswa\": {\n    \"nim\": \"2499900001\"\n  },\n  \"mataKuliah\": {\n    \"kodeMataKuliah\": \"UJI01\"\n  },\n  \"semester\": 6,\n  \"tahunAkademik\": \"2026/2027\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Nilai",
+      "item": [
+        {
+          "name": "Tambah tanpa KRS (ditolak)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"belum mengambil\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/nilai/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "nilai",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mahasiswa\": {\n    \"nim\": \"2499900001\"\n  },\n  \"mataKuliah\": {\n    \"kodeMataKuliah\": \"UJI01\"\n  },\n  \"dosen\": {\n    \"nidn\": \"0399999901\"\n  },\n  \"tahunAkademik\": \"2030/2031\",\n  \"nilaiTugas\": 80,\n  \"nilaiUts\": 75,\n  \"nilaiUas\": 90\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tambah dengan nilai di atas 100 (ditolak)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Nilai UAS harus antara 0 sampai 100\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/nilai/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "nilai",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mahasiswa\": {\n    \"nim\": \"2499900001\"\n  },\n  \"mataKuliah\": {\n    \"kodeMataKuliah\": \"UJI01\"\n  },\n  \"dosen\": {\n    \"nidn\": \"0399999901\"\n  },\n  \"tahunAkademik\": \"2026/2027\",\n  \"nilaiTugas\": 80,\n  \"nilaiUts\": 75,\n  \"nilaiUas\": 120\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tambah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/nilai/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "nilai",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mahasiswa\": {\n    \"nim\": \"2499900001\"\n  },\n  \"mataKuliah\": {\n    \"kodeMataKuliah\": \"UJI01\"\n  },\n  \"dosen\": {\n    \"nidn\": \"0399999901\"\n  },\n  \"tahunAkademik\": \"2026/2027\",\n  \"nilaiTugas\": 80,\n  \"nilaiUts\": 75,\n  \"nilaiUas\": 90\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tambah lagi (ditolak, dobel)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"sudah diinput\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/nilai/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "nilai",
+                "add"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mahasiswa\": {\n    \"nim\": \"2499900001\"\n  },\n  \"mataKuliah\": {\n    \"kodeMataKuliah\": \"UJI01\"\n  },\n  \"dosen\": {\n    \"nidn\": \"0399999901\"\n  },\n  \"tahunAkademik\": \"2026/2027\",\n  \"nilaiTugas\": 80,\n  \"nilaiUts\": 75,\n  \"nilaiUas\": 90\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tampil semua",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "const baris = json.nilai.find(x => x.mahasiswa.nim === '2499900001');",
+                  "pm.collectionVariables.set('nilaiId', baris.id);",
+                  "pm.test('Nomor transaksi otomatis', () => pm.expect(baris.noTransaksi).to.match(/^\\d{9,11}$/));",
+                  "pm.test('Nilai akhir dan grade dihitung', () => { pm.expect(baris.nilaiAkhir).to.eql(82.5); pm.expect(baris.grade).to.eql('A-'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/nilai/getAll",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "nilai",
+                "getAll"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tampil satu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/nilai/getById?id={{nilaiId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "nilai",
+                "getById"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "{{nilaiId}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ubah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/nilai/update/{{nilaiId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "nilai",
+                "update",
+                "{{nilaiId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mahasiswa\": {\n    \"nim\": \"2499900001\"\n  },\n  \"mataKuliah\": {\n    \"kodeMataKuliah\": \"UJI01\"\n  },\n  \"dosen\": {\n    \"nidn\": \"0399999901\"\n  },\n  \"tahunAkademik\": \"2026/2027\",\n  \"nilaiTugas\": 80,\n  \"nilaiUts\": 75,\n  \"nilaiUas\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek nilai akhir setelah ubah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Nilai dihitung ulang', () => { pm.expect(json.nilai[0].nilaiAkhir).to.eql(86.5); pm.expect(json.nilai[0].grade).to.eql('A'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/nilai/getById?id={{nilaiId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "nilai",
+                "getById"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "{{nilaiId}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Hapus (urut dari transaksi ke master)",
+      "item": [
+        {
+          "name": "Hapus mahasiswa yang masih dipakai (ditolak)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"masih dipakai\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/deleteById/2499900001",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "deleteById",
+                "2499900001"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus KRS yang sudah ada nilainya (ditolak)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"nilainya sudah diinput\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/krs/deleteById/{{krsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "krs",
+                "deleteById",
+                "{{krsId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus nilai",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/nilai/deleteById/{{nilaiId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "nilai",
+                "deleteById",
+                "{{nilaiId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus KRS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/krs/deleteById/{{krsId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "krs",
+                "deleteById",
+                "{{krsId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus mahasiswa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mahasiswa/deleteById/2499900001",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mahasiswa",
+                "deleteById",
+                "2499900001"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus dosen yang masih mengajar (ditolak)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 400', () => pm.expect(status.responseCode).to.eql(400));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"masih dipakai\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dosen/deleteById/0399999901",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dosen",
+                "deleteById",
+                "0399999901"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus mata kuliah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mata-kuliah/deleteById/UJI01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mata-kuliah",
+                "deleteById",
+                "UJI01"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Hapus dosen",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const json = pm.response.json();",
+                  "const status = json.status || json;",
+                  "pm.test('responseCode 200', () => pm.expect(status.responseCode).to.eql(200));",
+                  "pm.test('Pesan sesuai', () => pm.expect(status.responseMessage).to.include(\"Success\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dosen/deleteById/0399999901",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dosen",
+                "deleteById",
+                "0399999901"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8090"
+    },
+    {
+      "key": "krsId",
+      "value": ""
+    },
+    {
+      "key": "nilaiId",
+      "value": ""
+    }
+  ]
+}

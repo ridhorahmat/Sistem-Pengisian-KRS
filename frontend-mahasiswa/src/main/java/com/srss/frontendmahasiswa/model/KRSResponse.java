@@ -5,7 +5,7 @@ import java.util.List;
 public class KRSResponse {
 
     private Status status;
-    private List<KRS> krsList;
+    private List<KRS> krs;
 
     public Status getStatus() {
         return status;
@@ -15,33 +15,11 @@ public class KRSResponse {
         this.status = status;
     }
 
-    public List<KRS> getKrsList() {
-        return krsList;
+    public List<KRS> getKrs() {
+        return krs;
     }
 
-    public void setKrsList(List<KRS> krsList) {
-        this.krsList = krsList;
-    }
-
-    public static class Status {
-
-        private int responseCode;
-        private String responseMessage;
-
-        public int getResponseCode() {
-            return responseCode;
-        }
-
-        public void setResponseCode(int responseCode) {
-            this.responseCode = responseCode;
-        }
-
-        public String getResponseMessage() {
-            return responseMessage;
-        }
-
-        public void setResponseMessage(String responseMessage) {
-            this.responseMessage = responseMessage;
-        }
+    public void setKrs(List<KRS> krs) {
+        this.krs = krs;
     }
 }

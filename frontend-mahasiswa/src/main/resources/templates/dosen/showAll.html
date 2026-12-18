@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Data Dosen</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('dosen')}"></aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Data Dosen</h1>
+                <p>Daftar seluruh data dosen</p>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/layout :: notifikasi}"></div>
+
+        <div class="card">
+
+            <h2>Daftar Dosen</h2>
+
+            <a th:href="@{/dosen/add}" class="btn">
+                Tambah Dosen
+            </a>
+
+            <div class="table-wrapper table-compact">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NIDN</th>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>No. Telepon</th>
+                            <th>Bidang Keahlian</th>
+                            <th class="action-column">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="d : ${dosenList}">
+                            <td th:text="${d.nidn}"></td>
+                            <td th:text="${d.nama}"></td>
+                            <td th:text="${d.email}"></td>
+                            <td th:text="${d.noTelepon}"></td>
+                            <td th:text="${d.bidangKeahlian}"></td>
+
+                            <td class="action-column">
+                                <a th:href="@{/dosen/detail(id=${d.nidn})}"
+                                   class="btn btn-detail">
+                                    Detail
+                                </a>
+
+                                <a th:href="@{/dosen/update(id=${d.nidn})}"
+                                   class="btn btn-edit">
+                                    Edit
+                                </a>
+
+                                <button type="button"
+                                        class="btn btn-delete"
+                                        th:attr="data-id=${d.nidn},
+                                                 data-info=${d.nidn + ' - ' + d.nama}"
+                                        onclick="bukaModal(this)">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(dosenList)}">
+                            <td colspan="6" class="empty-data">
+                                Belum ada data dosen.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<div th:replace="~{fragments/layout :: modalHapus('/dosen/delete', 'nidn')}"></div>
+
+</body>
+</html>

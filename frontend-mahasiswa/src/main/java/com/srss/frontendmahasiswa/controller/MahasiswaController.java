@@ -1,150 +1,159 @@
 package com.srss.frontendmahasiswa.controller;
 
-import com.srss.frontendmahasiswa.model.Mahasiswa;
-import com.srss.frontendmahasiswa.process.MahasiswaProcess;
-
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.srss.frontendmahasiswa.exception.ServiceException;
+import com.srss.frontendmahasiswa.model.Mahasiswa;
+import com.srss.frontendmahasiswa.model.MahasiswaResponse;
+import com.srss.frontendmahasiswa.model.Status;
+import com.srss.frontendmahasiswa.process.MahasiswaProcess;
+
 @Controller
+@RequestMapping("/mahasiswa")
 public class MahasiswaController {
 
-    private final MahasiswaProcess mahasiswaProcess;
+    private static final String PESAN_SERVER =
+            "Server sedang bermasalah, pastikan backend sudah dijalankan";
 
-    public MahasiswaController(MahasiswaProcess mahasiswaProcess) {
-        this.mahasiswaProcess = mahasiswaProcess;
-    }
+    @Autowired
+    private MahasiswaProcess mahasiswaProcess;
 
-    // Menampilkan seluruh data mahasiswa
-    @GetMapping("/mahasiswa")
+    // Menampilkan semua data mahasiswa
+    @GetMapping({"", "/"})
     public String getAllMahasiswa(Model model) {
+        MahasiswaResponse mahasiswaResponse = new MahasiswaResponse();
 
         try {
-            model.addAttribute(
-                    "mahasiswaList",
-                    mahasiswaProcess.getAllMahasiswa()
-            );
-
-        } catch (Exception e) {
+            mahasiswaResponse = mahasiswaProcess.getAllMahasiswa();
+            model.addAttribute("mahasiswaList", mahasiswaResponse.getMahasiswaList());
+        } catch (ServiceException se) {
+            System.out.println("ServiceException : " + se.getMessage());
             model.addAttribute("mahasiswaList", null);
-            model.addAttribute(
-                    "error",
-                    "Gagal mengambil data: " + e.getMessage()
-            );
+            model.addAttribute("toastMessage", se.getMessage());
+            model.addAttribute("toastType", "failed");
+        } catch (Exception e) {
+            System.out.println("Exception : " + e.getMessage());
+            model.addAttribute("mahasiswaList", null);
+            model.addAttribute("toastMessage", PESAN_SERVER);
+            model.addAttribute("toastType", "failed");
         }
 
         return "mahasiswa/showAll";
     }
 
-    // Menampilkan form tambah mahasiswa
-    @GetMapping("/mahasiswa/add")
-    public String formMahasiswa(Model model) {
+    // Menampilkan detail mahasiswa
+    @GetMapping("/detail")
+    public String detailMahasiswa(@RequestParam String id, Model model,
+                              RedirectAttributes redirectAttributes) {
+        try {
+            Mahasiswa mahasiswa = mahasiswaProcess.getMahasiswaById(id).getMahasiswaList().get(0);
+            model.addAttribute("mahasiswa", mahasiswa);
+        } catch (Exception e) {
+            redirectAttributes.addFlashAttribute("toastMessage", "Data mahasiswa tidak ditemukan");
+            redirectAttributes.addFlashAttribute("toastType", "failed");
+            return "redirect:/mahasiswa/";
+        }
 
+        return "mahasiswa/detail";
+    }
+
+    // Menampilkan form tambah mahasiswa
+    @GetMapping("/add")
+    public String addMahasiswa(Model model) {
         model.addAttribute("mahasiswa", new Mahasiswa());
 
         return "mahasiswa/add";
     }
 
-    // Menyimpan mahasiswa baru
-    @PostMapping("/mahasiswa/add")
-    public String tambahMahasiswa(
-            @ModelAttribute Mahasiswa mahasiswa,
-            RedirectAttributes redirectAttributes) {
+    // Menyimpan data mahasiswa
+    @PostMapping("/add")
+    public String addMahasiswa(@ModelAttribute Mahasiswa mahasiswa, RedirectAttributes redirectAttributes) {
+        Status status = new Status();
 
         try {
-            mahasiswaProcess.tambahMahasiswa(mahasiswa);
-
-            redirectAttributes.addFlashAttribute(
-                    "pesan",
-                    "Data mahasiswa berhasil ditambahkan!"
-            );
-
+            status = mahasiswaProcess.saveMahasiswa(mahasiswa);
+            redirectAttributes.addFlashAttribute("toastMessage", status.getResponseMessage());
+            redirectAttributes.addFlashAttribute("toastType", "success");
+        } catch (ServiceException se) {
+            System.out.println("ServiceException : " + se.getMessage());
+            redirectAttributes.addFlashAttribute("toastMessage", se.getMessage());
+            redirectAttributes.addFlashAttribute("toastType", "failed");
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute(
-                    "pesan",
-                    "Gagal menambahkan mahasiswa: " + e.getMessage()
-            );
+            System.out.println("Exception : " + e.getMessage());
+            redirectAttributes.addFlashAttribute("toastMessage", PESAN_SERVER);
+            redirectAttributes.addFlashAttribute("toastType", "failed");
         }
 
-        return "redirect:/mahasiswa";
+        return "redirect:/mahasiswa/";
     }
 
-    // Menampilkan form edit mahasiswa berdasarkan NIM
-    @GetMapping("/mahasiswa/edit/{nim}")
-    public String formEditMahasiswa(
-            @PathVariable String nim,
-            Model model,
-            RedirectAttributes redirectAttributes) {
-
+    // Menampilkan form edit mahasiswa
+    @GetMapping("/update")
+    public String updateMahasiswa(@RequestParam String id, Model model,
+                              RedirectAttributes redirectAttributes) {
         try {
-            Mahasiswa mahasiswa =
-                    mahasiswaProcess.getMahasiswaByNim(nim);
-
+            Mahasiswa mahasiswa = mahasiswaProcess.getMahasiswaById(id).getMahasiswaList().get(0);
             model.addAttribute("mahasiswa", mahasiswa);
-
-            return "mahasiswa/edit";
-
+        } catch (ServiceException se) {
+            System.out.println("ServiceException : " + se.getMessage());
+            redirectAttributes.addFlashAttribute("toastMessage", se.getMessage());
+            redirectAttributes.addFlashAttribute("toastType", "failed");
+            return "redirect:/mahasiswa/";
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute(
-                    "pesan",
-                    "Gagal mengambil data mahasiswa: " + e.getMessage()
-            );
-
-            return "redirect:/mahasiswa";
+            System.out.println("Exception : " + e.getMessage());
+            redirectAttributes.addFlashAttribute("toastMessage", PESAN_SERVER);
+            redirectAttributes.addFlashAttribute("toastType", "failed");
+            return "redirect:/mahasiswa/";
         }
+
+        return "mahasiswa/edit";
     }
 
-    // Memproses perubahan data mahasiswa
-    @PostMapping("/mahasiswa/edit/{nim}")
-    public String updateMahasiswa(
-            @PathVariable String nim,
-            @ModelAttribute Mahasiswa mahasiswa,
-            RedirectAttributes redirectAttributes) {
+    // Mengubah data mahasiswa
+    @PostMapping("/update")
+    public String updateMahasiswa(@ModelAttribute Mahasiswa mahasiswa, RedirectAttributes redirectAttributes) {
+        Status status = new Status();
 
         try {
-            mahasiswaProcess.updateMahasiswa(nim, mahasiswa);
-
-            redirectAttributes.addFlashAttribute(
-                    "pesan",
-                    "Data mahasiswa berhasil diperbarui!"
-            );
-
+            status = mahasiswaProcess.updateMahasiswa(mahasiswa);
+            redirectAttributes.addFlashAttribute("toastMessage", status.getResponseMessage());
+            redirectAttributes.addFlashAttribute("toastType", "success");
+        } catch (ServiceException se) {
+            System.out.println("ServiceException : " + se.getMessage());
+            redirectAttributes.addFlashAttribute("toastMessage", se.getMessage());
+            redirectAttributes.addFlashAttribute("toastType", "failed");
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute(
-                    "pesan",
-                    "Gagal memperbarui data: " + e.getMessage()
-            );
+            System.out.println("Exception : " + e.getMessage());
+            redirectAttributes.addFlashAttribute("toastMessage", PESAN_SERVER);
+            redirectAttributes.addFlashAttribute("toastType", "failed");
         }
 
-        return "redirect:/mahasiswa";
+        return "redirect:/mahasiswa/";
     }
 
-    // Memproses penghapusan data mahasiswa
-    @PostMapping("/mahasiswa/delete")
-    public String hapusMahasiswa(
-            @ModelAttribute Mahasiswa mahasiswa,
-            RedirectAttributes redirectAttributes) {
+    // Menghapus data mahasiswa
+    @PostMapping("/delete")
+    public String deleteMahasiswaById(@ModelAttribute Mahasiswa mahasiswa, RedirectAttributes redirectAttributes) {
+        Status status = new Status();
 
         try {
-            mahasiswaProcess.hapusMahasiswa(mahasiswa.getNim());
-
-            redirectAttributes.addFlashAttribute(
-                    "pesan",
-                    "Data mahasiswa berhasil dihapus!"
-            );
-
+            status = mahasiswaProcess.deleteMahasiswaById(mahasiswa.getNim());
+            redirectAttributes.addFlashAttribute("toastMessage", status.getResponseMessage());
+            redirectAttributes.addFlashAttribute("toastType", "success");
+        } catch (ServiceException se) {
+            System.out.println("ServiceException : " + se.getMessage());
+            redirectAttributes.addFlashAttribute("toastMessage", se.getMessage());
+            redirectAttributes.addFlashAttribute("toastType", "failed");
         } catch (Exception e) {
-            redirectAttributes.addFlashAttribute(
-                    "pesan",
-                    "Gagal menghapus data: " + e.getMessage()
-            );
+            System.out.println("Exception : " + e.getMessage());
+            redirectAttributes.addFlashAttribute("toastMessage", PESAN_SERVER);
+            redirectAttributes.addFlashAttribute("toastType", "failed");
         }
 
-        return "redirect:/mahasiswa";
+        return "redirect:/mahasiswa/";
     }
 }

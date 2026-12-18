@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Nilai</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('nilai')}"></aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Detail Nilai</h1>
+                <p>Informasi lengkap transaksi nilai</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <h2>Nilai Detail</h2>
+
+            <dl class="detail-list">
+                <dt>No. Transaksi</dt>
+                <dd th:text="${nilai.noTransaksi}"></dd>
+
+                <dt>Mahasiswa</dt>
+                <dd th:text="${nilai.mahasiswa.nim + ' - ' + nilai.mahasiswa.nama}"></dd>
+
+                <dt>Mata Kuliah</dt>
+                <dd th:text="${nilai.mataKuliah.kodeMataKuliah + ' - ' + nilai.mataKuliah.namaMataKuliah}"></dd>
+
+                <dt>Dosen Penilai</dt>
+                <dd th:text="${nilai.dosen.nama}"></dd>
+
+                <dt>Tahun Akademik</dt>
+                <dd th:text="${nilai.tahunAkademik}"></dd>
+
+                <dt>Nilai Tugas (30%)</dt>
+                <dd th:text="${nilai.nilaiTugas}"></dd>
+
+                <dt>Nilai UTS (30%)</dt>
+                <dd th:text="${nilai.nilaiUts}"></dd>
+
+                <dt>Nilai UAS (40%)</dt>
+                <dd th:text="${nilai.nilaiUas}"></dd>
+
+                <dt>Nilai Akhir</dt>
+                <dd th:text="${nilai.nilaiAkhir}"></dd>
+
+                <dt>Grade</dt>
+                <dd th:text="${nilai.grade}"></dd>
+            </dl>
+
+            <a th:href="@{/nilai/}"
+               class="btn btn-secondary">
+                Kembali
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -3,6 +3,7 @@ package com.srss.backend.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import com.srss.backend.entity.Dosen;
@@ -103,6 +104,13 @@ public class DosenService {
             );
         }
 
-        dosenRepository.deleteById(nidn);
+        // Data yang masih dipakai transaksi ditolak oleh foreign key
+        try {
+            dosenRepository.deleteById(nidn);
+        } catch (DataIntegrityViolationException e) {
+            throw new ServiceException(
+                "Dosen tidak bisa dihapus karena masih dipakai di data mata kuliah atau nilai"
+            );
+        }
     }
 }

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Mata Kuliah</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('mata-kuliah')}"></aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Edit Mata Kuliah</h1>
+                <p>Ubah informasi data mata kuliah</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <h2>Form Edit Mata Kuliah</h2>
+
+            <form th:action="@{/mata-kuliah/update}"
+                  th:object="${mataKuliah}"
+                  method="post">
+
+                <div class="form-group">
+                    <label>Kode Mata Kuliah</label>
+                    <input type="text"
+                           th:field="*{kodeMataKuliah}"
+                           readonly>
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Mata Kuliah</label>
+                    <input type="text"
+                           th:field="*{namaMataKuliah}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>SKS</label>
+                    <input type="number"
+                           th:field="*{sks}"
+                           min="1"
+                           max="6"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Semester</label>
+                    <input type="number"
+                           th:field="*{semester}"
+                           min="1"
+                           max="8"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Program Studi</label>
+
+                    <select th:field="*{programStudi}" required>
+                        <option value="">Pilih Program Studi</option>
+                        <option value="Teknik Informatika">
+                            Teknik Informatika
+                        </option>
+                        <option value="Sistem Informasi">
+                            Sistem Informasi
+                        </option>
+                        <option value="Manajemen Informatika">
+                            Manajemen Informatika
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Dosen Pengampu</label>
+
+                    <input type="text"
+                           th:field="*{dosen.nidn}"
+                           list="daftarDosen"
+                           placeholder="Ketik NIDN atau nama dosen"
+                           autocomplete="off"
+                           required>
+
+                    <datalist id="daftarDosen">
+                        <option th:each="d : ${dosenList}"
+                                th:value="${d.nidn}"
+                                th:label="${d.nama}">
+                        </option>
+                    </datalist>
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi</label>
+
+                    <textarea th:field="*{deskripsi}"
+                              rows="4"
+                              maxlength="255"
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn">
+                    Simpan Perubahan
+                </button>
+
+                <a th:href="@{/mata-kuliah/}"
+                   class="btn btn-secondary">
+                    Kembali
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
