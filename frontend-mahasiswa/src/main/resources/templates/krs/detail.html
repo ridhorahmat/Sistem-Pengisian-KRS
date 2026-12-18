@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Detail KRS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('krs')}"></aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Detail KRS</h1>
+                <p>Informasi lengkap transaksi KRS</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <h2>KRS Detail</h2>
+
+            <dl class="detail-list">
+                <dt>No. Transaksi</dt>
+                <dd th:text="${krs.noTransaksi}"></dd>
+
+                <dt>Mahasiswa</dt>
+                <dd th:text="${krs.mahasiswa.nim + ' - ' + krs.mahasiswa.nama}"></dd>
+
+                <dt>Mata Kuliah</dt>
+                <dd th:text="${krs.mataKuliah.kodeMataKuliah + ' - ' + krs.mataKuliah.namaMataKuliah}"></dd>
+
+                <dt>Dosen Pengampu</dt>
+                <dd th:text="${krs.mataKuliah.dosen?.nama}"></dd>
+
+                <dt>Semester</dt>
+                <dd th:text="${krs.semester}"></dd>
+
+                <dt>Tahun Akademik</dt>
+                <dd th:text="${krs.tahunAkademik}"></dd>
+            </dl>
+
+            <a th:href="@{/krs/}"
+               class="btn btn-secondary">
+                Kembali
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

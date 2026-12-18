@@ -11,25 +11,7 @@
 
 <div class="container">
 
-    <aside class="sidebar">
-        <h2>SRSS SYSTEM</h2>
-
-        <a th:href="@{/mahasiswa}">
-            Data Mahasiswa
-        </a>
-
-        <a th:href="@{/mahasiswa/add}" class="active">
-            Tambah Mahasiswa
-        </a>
-
-        <a th:href="@{/krs}">
-            Data KRS
-        </a>
-
-        <a th:href="@{/krs/add}">
-            Tambah KRS
-        </a>
-    </aside>
+    <aside th:replace="~{fragments/layout :: sidebar('mahasiswa')}"></aside>
 
     <main class="main-content">
 
@@ -114,7 +96,7 @@
                     Simpan Mahasiswa
                 </button>
 
-                <a th:href="@{/mahasiswa}"
+                <a th:href="@{/mahasiswa/}"
                    class="btn btn-secondary">
                     Kembali
                 </a>

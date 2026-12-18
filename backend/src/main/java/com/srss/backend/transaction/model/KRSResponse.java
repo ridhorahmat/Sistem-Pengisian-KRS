@@ -9,7 +9,7 @@ public class KRSResponse {
 
     private Status status;
 
-    private List<KRSEntity> krsList;
+    private List<KRSEntity> krs;
 
     public Status getStatus() {
         return status;
@@ -19,11 +19,11 @@ public class KRSResponse {
         this.status = status;
     }
 
-    public List<KRSEntity> getKrsList() {
-        return krsList;
+    public List<KRSEntity> getKrs() {
+        return krs;
     }
 
-    public void setKrsList(List<KRSEntity> krsList) {
-        this.krsList = krsList;
+    public void setKrs(List<KRSEntity> krs) {
+        this.krs = krs;
     }
 }

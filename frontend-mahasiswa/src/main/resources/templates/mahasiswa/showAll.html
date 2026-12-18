@@ -11,25 +11,7 @@
 
 <div class="container">
 
-    <aside class="sidebar">
-        <h2>SRSS SYSTEM</h2>
-
-        <a th:href="@{/mahasiswa}" class="active">
-            Data Mahasiswa
-        </a>
-
-        <a th:href="@{/mahasiswa/add}">
-            Tambah Mahasiswa
-        </a>
-
-        <a th:href="@{/krs}">
-            Data KRS
-        </a>
-
-        <a th:href="@{/krs/add}">
-            Tambah KRS
-        </a>
-    </aside>
+    <aside th:replace="~{fragments/layout :: sidebar('mahasiswa')}"></aside>
 
     <main class="main-content">
 
@@ -40,9 +22,7 @@
             </div>
         </div>
 
-        <div th:if="${pesan}" class="card">
-            <p th:text="${pesan}"></p>
-        </div>
+        <div th:replace="~{fragments/layout :: notifikasi}"></div>
 
         <div class="card">
 
@@ -52,7 +32,7 @@
                 Tambah Mahasiswa
             </a>
 
-            <div style="overflow-x: auto; margin-top: 25px;">
+            <div class="table-wrapper table-compact">
 
                 <table>
                     <thead>
@@ -62,7 +42,7 @@
                             <th>Jenis Kelamin</th>
                             <th>Jurusan</th>
                             <th>Alamat</th>
-                            <th>Aksi</th>
+                            <th class="action-column">Aksi</th>
                         </tr>
                     </thead>
 
@@ -75,32 +55,29 @@
                             <td th:text="${m.jurusan}"></td>
                             <td th:text="${m.alamat}"></td>
 
-                            <td>
-                                <a th:href="@{/mahasiswa/edit/{nim}(nim=${m.nim})}"
-                                   class="btn btn-secondary">
+                            <td class="action-column">
+                                <a th:href="@{/mahasiswa/detail(id=${m.nim})}"
+                                   class="btn btn-detail">
+                                    Detail
+                                </a>
+
+                                <a th:href="@{/mahasiswa/update(id=${m.nim})}"
+                                   class="btn btn-edit">
                                     Edit
                                 </a>
 
-                                <form th:action="@{/mahasiswa/delete}"
-                                      method="post"
-                                      style="display: inline;">
-
-                                    <input type="hidden"
-                                           name="nim"
-                                           th:value="${m.nim}">
-
-                                    <button type="submit"
-                                            class="btn btn-danger"
-                                            onclick="return confirm('Yakin ingin menghapus mahasiswa ini?')">
-                                        Hapus
-                                    </button>
-
-                                </form>
+                                <button type="button"
+                                        class="btn btn-delete"
+                                        th:attr="data-id=${m.nim},
+                                                 data-info=${m.nim + ' - ' + m.nama}"
+                                        onclick="bukaModal(this)">
+                                    Hapus
+                                </button>
                             </td>
                         </tr>
 
                         <tr th:if="${#lists.isEmpty(mahasiswaList)}">
-                            <td colspan="6" style="text-align: center;">
+                            <td colspan="6" class="empty-data">
                                 Belum ada data mahasiswa.
                             </td>
                         </tr>
@@ -115,6 +92,8 @@
     </main>
 
 </div>
+
+<div th:replace="~{fragments/layout :: modalHapus('/mahasiswa/delete', 'nim')}"></div>
 
 </body>
 </html>

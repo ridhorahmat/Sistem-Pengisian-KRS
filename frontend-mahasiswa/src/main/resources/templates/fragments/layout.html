@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Fragment</title>
+</head>
+
+<body>
+
+<!-- Sidebar, parameter menu dipakai untuk menandai menu yang aktif -->
+<aside class="sidebar" th:fragment="sidebar(menu)">
+    <h2>Sistem Pengisian KRS</h2>
+
+    <a th:href="@{/mahasiswa/}"
+       th:classappend="${menu == 'mahasiswa'} ? 'active' : ''">
+        Data Mahasiswa
+    </a>
+
+    <a th:href="@{/dosen/}"
+       th:classappend="${menu == 'dosen'} ? 'active' : ''">
+        Data Dosen
+    </a>
+
+    <a th:href="@{/mata-kuliah/}"
+       th:classappend="${menu == 'mata-kuliah'} ? 'active' : ''">
+        Data Mata Kuliah
+    </a>
+
+    <a th:href="@{/krs/}"
+       th:classappend="${menu == 'krs'} ? 'active' : ''">
+        Transaksi KRS
+    </a>
+
+    <a th:href="@{/nilai/}"
+       th:classappend="${menu == 'nilai'} ? 'active' : ''">
+        Transaksi Nilai
+    </a>
+</aside>
+
+<!-- Notifikasi (toast) berhasil dan gagal -->
+<div th:fragment="notifikasi">
+    <div th:if="${toastMessage}"
+         class="toast"
+         th:classappend="${toastType == 'success'} ? 'toast-success' : 'toast-failed'"
+         th:text="${toastMessage}"></div>
+</div>
+
+<!-- Modal konfirmasi hapus, namaField adalah nama parameter yang dikirim -->
+<div class="modal-overlay" id="modalHapus"
+     th:fragment="modalHapus(url, namaField)">
+
+    <div class="modal-box">
+
+        <h2>Konfirmasi Hapus</h2>
+
+        <p>Apakah kamu yakin ingin menghapus data ini?</p>
+
+        <p class="modal-info" id="modalInfo"></p>
+
+        <form th:action="@{${url}}" method="post">
+
+            <input type="hidden" th:name="${namaField}" id="hapusId">
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        onclick="tutupModal()">
+                    Batal
+                </button>
+
+                <button type="submit" class="btn btn-delete">
+                    Ya, Hapus
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <script th:src="@{/js/modal.js}"></script>
+
+</div>
+
+</body>
+</html>

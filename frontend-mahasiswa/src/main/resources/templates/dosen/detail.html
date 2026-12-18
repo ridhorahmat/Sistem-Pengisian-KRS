@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Dosen</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('dosen')}"></aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Detail Dosen</h1>
+                <p>Informasi lengkap data dosen</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <h2>Dosen Detail</h2>
+
+            <dl class="detail-list">
+                <dt>NIDN</dt>
+                <dd th:text="${dosen.nidn}"></dd>
+
+                <dt>Nama</dt>
+                <dd th:text="${dosen.nama}"></dd>
+
+                <dt>Email</dt>
+                <dd th:text="${dosen.email}"></dd>
+
+                <dt>No. Telepon</dt>
+                <dd th:text="${dosen.noTelepon}"></dd>
+
+                <dt>Bidang Keahlian</dt>
+                <dd th:text="${dosen.bidangKeahlian}"></dd>
+
+                <dt>Alamat</dt>
+                <dd th:text="${dosen.alamat}"></dd>
+            </dl>
+
+            <a th:href="@{/dosen/}"
+               class="btn btn-secondary">
+                Kembali
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

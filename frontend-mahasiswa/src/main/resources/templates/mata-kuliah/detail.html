@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Mata Kuliah</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('mata-kuliah')}"></aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Detail Mata Kuliah</h1>
+                <p>Informasi lengkap data mata kuliah</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <h2>Mata Kuliah Detail</h2>
+
+            <dl class="detail-list">
+                <dt>Kode Mata Kuliah</dt>
+                <dd th:text="${mataKuliah.kodeMataKuliah}"></dd>
+
+                <dt>Nama Mata Kuliah</dt>
+                <dd th:text="${mataKuliah.namaMataKuliah}"></dd>
+
+                <dt>SKS</dt>
+                <dd th:text="${mataKuliah.sks}"></dd>
+
+                <dt>Semester</dt>
+                <dd th:text="${mataKuliah.semester}"></dd>
+
+                <dt>Program Studi</dt>
+                <dd th:text="${mataKuliah.programStudi}"></dd>
+
+                <dt>Dosen Pengampu</dt>
+                <dd th:text="${mataKuliah.dosen?.nama}"></dd>
+
+                <dt>Deskripsi</dt>
+                <dd th:text="${mataKuliah.deskripsi}"></dd>
+            </dl>
+
+            <a th:href="@{/mata-kuliah/}"
+               class="btn btn-secondary">
+                Kembali
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

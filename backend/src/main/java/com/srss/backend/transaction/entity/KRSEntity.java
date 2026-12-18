@@ -14,6 +14,10 @@ public class KRSEntity {
     @Column(name = "id")
     private Long id;
 
+    // Nomor transaksi, diisi otomatis oleh service (contoh: 18122026387)
+    @Column(name = "no_transaksi", unique = true)
+    private String noTransaksi;
+
     // Relasi ke tabel Mahasiswa
     @ManyToOne
     @JoinColumn(
@@ -45,6 +49,15 @@ public class KRSEntity {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    // Getter dan Setter Nomor Transaksi
+    public String getNoTransaksi() {
+        return noTransaksi;
+    }
+
+    public void setNoTransaksi(String noTransaksi) {
+        this.noTransaksi = noTransaksi;
     }
 
     // Getter dan Setter Mahasiswa

@@ -8,6 +8,7 @@ public class MataKuliah {
     private Integer semester;
     private String programStudi;
     private String deskripsi;
+    private Dosen dosen;
 
     public String getKodeMataKuliah() {
         return kodeMataKuliah;
@@ -55,5 +56,13 @@ public class MataKuliah {
 
     public void setDeskripsi(String deskripsi) {
         this.deskripsi = deskripsi;
+    }
+
+    public Dosen getDosen() {
+        return dosen;
+    }
+
+    public void setDosen(Dosen dosen) {
+        this.dosen = dosen;
     }
 }

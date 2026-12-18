@@ -13,8 +13,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import com.srss.backend.entity.Dosen;
 import com.srss.backend.entity.MataKuliah;
 import com.srss.backend.exception.ServiceException;
+import com.srss.backend.repository.DosenRepository;
 import com.srss.backend.repository.MataKuliahRepository;
 
 @ExtendWith(MockitoExtension.class)
@@ -23,10 +25,14 @@ class MataKuliahServiceTest {
     @Mock
     private MataKuliahRepository mataKuliahRepository;
 
+    @Mock
+    private DosenRepository dosenRepository;
+
     @InjectMocks
     private MataKuliahService mataKuliahService;
 
     private MataKuliah mataKuliah;
+    private Dosen dosen;
 
     @BeforeEach
     void setUp() {
@@ -37,6 +43,10 @@ class MataKuliahServiceTest {
         mataKuliah.setSemester(3);
         mataKuliah.setProgramStudi("Teknik Informatika");
         mataKuliah.setDeskripsi("Mempelajari pemrograman Java");
+
+        dosen = new Dosen();
+        dosen.setNidn("0301018001");
+        mataKuliah.setDosen(dosen);
     }
 
     // 1. Pengujian menampilkan semua mata kuliah
@@ -61,6 +71,9 @@ class MataKuliahServiceTest {
     // 2. Pengujian menyimpan mata kuliah
     @Test
     void testSaveMataKuliah() {
+        when(dosenRepository.findById("0301018001"))
+                .thenReturn(Optional.of(dosen));
+
         mataKuliahService.saveMataKuliah(mataKuliah);
 
         verify(mataKuliahRepository).existsById("IF101");
@@ -98,6 +111,10 @@ class MataKuliahServiceTest {
         updatedMataKuliah.setDeskripsi(
                 "Mempelajari pemrograman Java tingkat lanjut"
         );
+        updatedMataKuliah.setDosen(dosen);
+
+        when(dosenRepository.findById("0301018001"))
+                .thenReturn(Optional.of(dosen));
 
         mataKuliahService.updateMataKuliah(
                 "IF101", updatedMataKuliah
@@ -183,6 +200,22 @@ class MataKuliahServiceTest {
                 "SKS harus antara 1 sampai 6",
                 exception.getMessage()
         );
+
+        verify(mataKuliahRepository, never()).save(any());
+    }
+
+    // 9. Pengujian dosen pengampu yang tidak ada di data master
+    @Test
+    void testSaveMataKuliahDosenNotFound() {
+        when(dosenRepository.findById("0301018001"))
+                .thenReturn(Optional.empty());
+
+        ServiceException exception = assertThrows(
+                ServiceException.class,
+                () -> mataKuliahService.saveMataKuliah(mataKuliah)
+        );
+
+        assertEquals("Dosen tidak ditemukan", exception.getMessage());
 
         verify(mataKuliahRepository, never()).save(any());
     }

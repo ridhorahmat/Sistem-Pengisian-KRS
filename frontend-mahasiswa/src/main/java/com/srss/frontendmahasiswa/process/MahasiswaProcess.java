@@ -1,137 +1,175 @@
 package com.srss.frontendmahasiswa.process;
 
-import java.util.List;
-
-import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import com.srss.frontendmahasiswa.exception.ServiceException;
 import com.srss.frontendmahasiswa.model.Mahasiswa;
+import com.srss.frontendmahasiswa.model.MahasiswaResponse;
+import com.srss.frontendmahasiswa.model.Status;
 
 @Component
 public class MahasiswaProcess {
 
     private final RestTemplate restTemplate = new RestTemplate();
 
-    private final String API_URL = "http://localhost:8090/mahasiswa";
+    private final String srssUrl = "http://localhost:8090";
 
-    // Mengambil seluruh data mahasiswa
-    public List<Mahasiswa> getAllMahasiswa() {
+    // Mengambil semua data mahasiswa
+    public MahasiswaResponse getAllMahasiswa() throws Exception {
+        MahasiswaResponse mahasiswaResponse = new MahasiswaResponse();
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        String url = srssUrl + "/mahasiswa/getAll";
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(url);
+        HttpEntity<?> entity = new HttpEntity<>(headers);
+        ResponseEntity<MahasiswaResponse> response = null;
 
-        String url = API_URL + "/getAll";
-
-        ResponseEntity<APIResponse> response =
-                restTemplate.exchange(
-                        url,
-                        HttpMethod.GET,
-                        null,
-                        new ParameterizedTypeReference<APIResponse>() {}
-                );
-
-        if (response.getBody() == null ||
-                response.getBody().getMahasiswaList() == null) {
-            throw new RuntimeException("Response backend kosong");
+        try {
+            response = restTemplate.exchange(
+                    builder.toUriString(),
+                    HttpMethod.GET,
+                    entity,
+                    MahasiswaResponse.class);
+            if (response != null) {
+                if (response.getBody().getStatus().getResponseCode() == 200) {
+                    mahasiswaResponse = response.getBody();
+                }
+            }
+        } catch (HttpClientErrorException | HttpServerErrorException he) {
+            throw new ServiceException(he.getResponseBodyAs(MahasiswaResponse.class).getStatus().getResponseMessage());
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
         }
 
-        return response.getBody().getMahasiswaList();
+        return mahasiswaResponse;
     }
 
-    // Mengambil mahasiswa berdasarkan NIM
-    public Mahasiswa getMahasiswaByNim(String nim) {
+    // Mengambil mahasiswa berdasarkan ID
+    public MahasiswaResponse getMahasiswaById(String id) throws Exception {
+        MahasiswaResponse mahasiswaResponse = new MahasiswaResponse();
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        String url = srssUrl + "/mahasiswa/getById/" + id;
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(url);
+        HttpEntity<?> entity = new HttpEntity<>(headers);
+        ResponseEntity<MahasiswaResponse> response = null;
 
-        String url = API_URL + "/getById/" + nim;
-
-        ResponseEntity<APIResponse> response =
-                restTemplate.exchange(
-                        url,
-                        HttpMethod.GET,
-                        null,
-                        new ParameterizedTypeReference<APIResponse>() {}
-                );
-
-        if (response.getBody() == null ||
-                response.getBody().getMahasiswaList() == null ||
-                response.getBody().getMahasiswaList().isEmpty()) {
-
-            throw new RuntimeException("Data mahasiswa tidak ditemukan");
+        try {
+            response = restTemplate.exchange(
+                    builder.toUriString(),
+                    HttpMethod.GET,
+                    entity,
+                    MahasiswaResponse.class);
+            if (response != null) {
+                if (response.getBody().getStatus().getResponseCode() == 200) {
+                    mahasiswaResponse = response.getBody();
+                }
+            }
+        } catch (HttpClientErrorException | HttpServerErrorException he) {
+            throw new ServiceException(he.getResponseBodyAs(MahasiswaResponse.class).getStatus().getResponseMessage());
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
         }
 
-        return response.getBody().getMahasiswaList().get(0);
+        return mahasiswaResponse;
     }
 
-    // Menambahkan mahasiswa
-    public void tambahMahasiswa(Mahasiswa mahasiswa) {
+    // Menyimpan data mahasiswa
+    public Status saveMahasiswa(Mahasiswa mahasiswa) throws Exception {
+        Status status = new Status();
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        String url = srssUrl + "/mahasiswa/add";
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(url);
+        HttpEntity<?> entity = new HttpEntity<>(mahasiswa, headers);
+        ResponseEntity<Status> response = null;
 
-        String url = API_URL + "/add";
+        try {
+            response = restTemplate.exchange(
+                    builder.toUriString(),
+                    HttpMethod.POST,
+                    entity,
+                    Status.class);
+            if (response != null) {
+                if (response.getBody().getResponseCode() == 200) {
+                    status = response.getBody();
+                }
+            }
+        } catch (HttpClientErrorException | HttpServerErrorException he) {
+            throw new ServiceException(he.getResponseBodyAs(Status.class).getResponseMessage());
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
+        }
 
-        restTemplate.postForObject(
-                url,
-                mahasiswa,
-                Object.class
-        );
+        return status;
     }
 
-    // Mengubah mahasiswa
-    public void updateMahasiswa(String nim, Mahasiswa mahasiswa) {
+    // Mengubah data mahasiswa
+    public Status updateMahasiswa(Mahasiswa mahasiswa) throws Exception {
+        Status status = new Status();
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        String url = srssUrl + "/mahasiswa/update/" + mahasiswa.getNim();
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(url);
+        HttpEntity<?> entity = new HttpEntity<>(mahasiswa, headers);
+        ResponseEntity<Status> response = null;
 
-        String url = API_URL + "/update/" + nim;
+        try {
+            response = restTemplate.exchange(
+                    builder.toUriString(),
+                    HttpMethod.PUT,
+                    entity,
+                    Status.class);
+            if (response != null) {
+                if (response.getBody().getResponseCode() == 200) {
+                    status = response.getBody();
+                }
+            }
+        } catch (HttpClientErrorException | HttpServerErrorException he) {
+            throw new ServiceException(he.getResponseBodyAs(Status.class).getResponseMessage());
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
+        }
 
-        restTemplate.put(url, mahasiswa);
+        return status;
     }
 
-    // Menghapus mahasiswa
-    public void hapusMahasiswa(String nim) {
+    // Menghapus data mahasiswa
+    public Status deleteMahasiswaById(String id) throws Exception {
+        Status status = new Status();
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        String url = srssUrl + "/mahasiswa/deleteById/" + id;
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(url);
+        HttpEntity<?> entity = new HttpEntity<>(headers);
+        ResponseEntity<Status> response = null;
 
-        String url = API_URL + "/deleteById/" + nim;
-
-        restTemplate.delete(url);
-    }
-
-    // Struktur response JSON dari backend
-    public static class APIResponse {
-
-        private Status status;
-        private List<Mahasiswa> mahasiswaList;
-
-        public Status getStatus() {
-            return status;
+        try {
+            response = restTemplate.exchange(
+                    builder.toUriString(),
+                    HttpMethod.DELETE,
+                    entity,
+                    Status.class);
+            if (response != null) {
+                if (response.getBody().getResponseCode() == 200) {
+                    status = response.getBody();
+                }
+            }
+        } catch (HttpClientErrorException | HttpServerErrorException he) {
+            throw new ServiceException(he.getResponseBodyAs(Status.class).getResponseMessage());
+        } catch (Exception e) {
+            throw new Exception(e.getMessage());
         }
 
-        public void setStatus(Status status) {
-            this.status = status;
-        }
-
-        public List<Mahasiswa> getMahasiswaList() {
-            return mahasiswaList;
-        }
-
-        public void setMahasiswaList(List<Mahasiswa> mahasiswaList) {
-            this.mahasiswaList = mahasiswaList;
-        }
-    }
-
-    // Struktur status response backend
-    public static class Status {
-
-        private int responseCode;
-        private String responseMessage;
-
-        public int getResponseCode() {
-            return responseCode;
-        }
-
-        public void setResponseCode(int responseCode) {
-            this.responseCode = responseCode;
-        }
-
-        public String getResponseMessage() {
-            return responseMessage;
-        }
-
-        public void setResponseMessage(String responseMessage) {
-            this.responseMessage = responseMessage;
-        }
+        return status;
     }
 }

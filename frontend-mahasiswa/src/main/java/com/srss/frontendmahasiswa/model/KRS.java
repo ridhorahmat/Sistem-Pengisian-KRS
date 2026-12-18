@@ -1,8 +1,8 @@
 package com.srss.frontendmahasiswa.model;
 
 public class KRS {
-
     private Long id;
+    private String noTransaksi;
     private Mahasiswa mahasiswa;
     private MataKuliah mataKuliah;
     private Integer semester;
@@ -14,6 +14,14 @@ public class KRS {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getNoTransaksi() {
+        return noTransaksi;
+    }
+
+    public void setNoTransaksi(String noTransaksi) {
+        this.noTransaksi = noTransaksi;
     }
 
     public Mahasiswa getMahasiswa() {

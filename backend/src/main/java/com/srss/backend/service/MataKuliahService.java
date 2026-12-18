@@ -3,10 +3,13 @@ package com.srss.backend.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
+import com.srss.backend.entity.Dosen;
 import com.srss.backend.entity.MataKuliah;
 import com.srss.backend.exception.ServiceException;
+import com.srss.backend.repository.DosenRepository;
 import com.srss.backend.repository.MataKuliahRepository;
 
 @Service
@@ -14,6 +17,9 @@ public class MataKuliahService {
 
     @Autowired
     private MataKuliahRepository mataKuliahRepository;
+
+    @Autowired
+    private DosenRepository dosenRepository;
 
     // Menampilkan semua data mata kuliah
     public List<MataKuliah> getAllMataKuliah() {
@@ -71,6 +77,22 @@ public class MataKuliahService {
                 "Deskripsi tidak boleh kosong"
             );
         }
+
+        if (mataKuliah.getDosen() == null
+                || mataKuliah.getDosen().getNidn() == null
+                || mataKuliah.getDosen().getNidn().isBlank()) {
+            throw new ServiceException(
+                "Dosen pengampu tidak boleh kosong"
+            );
+        }
+    }
+
+    // Validasi relasi: dosen pengampu harus ada di data master
+    private Dosen cariDosen(MataKuliah mataKuliah) {
+        return dosenRepository.findById(mataKuliah.getDosen().getNidn())
+                .orElseThrow(() -> new ServiceException(
+                    "Dosen tidak ditemukan"
+                ));
     }
 
     // Menambahkan data mata kuliah
@@ -84,6 +106,7 @@ public class MataKuliahService {
             );
         }
 
+        mataKuliah.setDosen(cariDosen(mataKuliah));
         mataKuliahRepository.save(mataKuliah);
     }
 
@@ -125,6 +148,7 @@ public class MataKuliahService {
         );
 
         validateMataKuliah(mataKuliah);
+        mataKuliah.setDosen(cariDosen(mataKuliah));
         mataKuliahRepository.save(mataKuliah);
     }
 
@@ -143,6 +167,13 @@ public class MataKuliahService {
             );
         }
 
-        mataKuliahRepository.deleteById(kodeMataKuliah);
+        // Data yang masih dipakai transaksi ditolak oleh foreign key
+        try {
+            mataKuliahRepository.deleteById(kodeMataKuliah);
+        } catch (DataIntegrityViolationException e) {
+            throw new ServiceException(
+                "Mata kuliah tidak bisa dihapus karena masih dipakai di data KRS atau nilai"
+            );
+        }
     }
 }

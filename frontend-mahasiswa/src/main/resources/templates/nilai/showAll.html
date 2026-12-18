@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Data Nilai</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('nilai')}"></aside>
+
+    <main class="main-content">
+
+        <div class="header">
+            <div>
+                <h1>Data Nilai</h1>
+                <p>Daftar nilai mahasiswa per mata kuliah</p>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/layout :: notifikasi}"></div>
+
+        <div class="card">
+
+            <h2>Daftar Nilai Mahasiswa</h2>
+
+            <a th:href="@{/nilai/add}" class="btn">
+                Tambah Nilai
+            </a>
+
+            <div class="table-wrapper table-compact">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No. Transaksi</th>
+                            <th>Nama Mahasiswa</th>
+                            <th>Mata Kuliah</th>
+                            <th>Dosen</th>
+                            <th>Tahun Akademik</th>
+                            <th>Nilai Akhir</th>
+                            <th>Grade</th>
+                            <th class="action-column">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="n : ${nilaiList}">
+                            <td th:text="${n.noTransaksi}"></td>
+                            <td th:text="${n.mahasiswa.nama}"></td>
+                            <td th:text="${n.mataKuliah.namaMataKuliah}"></td>
+                            <td th:text="${n.dosen.nama}"></td>
+                            <td th:text="${n.tahunAkademik}"></td>
+                            <td th:text="${n.nilaiAkhir}"></td>
+                            <td th:text="${n.grade}"></td>
+
+                            <td class="action-column">
+                                <a th:href="@{/nilai/detail(id=${n.id})}"
+                                   class="btn btn-detail">
+                                    Detail
+                                </a>
+
+                                <a th:href="@{/nilai/update(id=${n.id})}"
+                                   class="btn btn-edit">
+                                    Edit
+                                </a>
+
+                                <button type="button"
+                                        class="btn btn-delete"
+                                        th:attr="data-id=${n.id},
+                                                 data-info=${n.noTransaksi + ' - ' + n.mahasiswa.nama + ' - ' + n.mataKuliah.namaMataKuliah}"
+                                        onclick="bukaModal(this)">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(nilaiList)}">
+                            <td colspan="8" class="empty-data">
+                                Belum ada data nilai.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<div th:replace="~{fragments/layout :: modalHapus('/nilai/delete', 'id')}"></div>
+
+</body>
+</html>
